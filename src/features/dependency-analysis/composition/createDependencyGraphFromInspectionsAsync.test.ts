@@ -10,9 +10,13 @@ import { expect, test } from 'bun:test';
 import {
   createDependencyGraphAsync,
   createDependencyGraphFromInspectionsAsync,
+  createDependencyGraphFromProjectAnalysisSnapshots,
+  createProjectAnalysisSnapshotAsync,
   createSourceGraphAsync,
   createSourceGraphFromInspectionsAsync,
+  deserializeProjectAnalysisSnapshot,
   projectDependencyGraphFromInspections,
+  serializeProjectAnalysisSnapshot,
 } from '../../../dependencyGraph.js';
 
 test('matches filesystem analysis for an inspected TypeScript workspace', async () => {
@@ -96,6 +100,50 @@ test('resolves tsconfig path aliases as intrinsic source and package dependencie
       'intrinsic',
       'intrinsic',
     ]);
+  } finally {
+    await rm(root, { recursive: true });
+  }
+});
+
+test('preserves literal filesystem segments in module identities across public projections', async () => {
+  const root = await createLiteralSegmentsFixtureAsync();
+
+  try {
+    const inspection = await inspectProjectAsync(root);
+    const snapshot = await createProjectAnalysisSnapshotAsync({ id: 'literal', rootPath: root });
+    const restored = deserializeProjectAnalysisSnapshot(serializeProjectAnalysisSnapshot(snapshot));
+    const projects = [{ id: 'literal', rootPath: root }] as const;
+    const [fromFilesystem, fromInspection] = await Promise.all([
+      createDependencyGraphAsync({ projects }),
+      createDependencyGraphFromInspectionsAsync({ projects: [{ id: 'literal', inspection }] }),
+    ]);
+    const fromSnapshot = createDependencyGraphFromProjectAnalysisSnapshots([restored]);
+
+    expect(fromInspection).toEqual(fromFilesystem);
+    expect(fromSnapshot).toEqual(fromFilesystem);
+
+    const nodes = new Map(fromFilesystem.nodes.map((node) => [node.id, node]));
+    const optionalCatchAll = nodes.get('package:literal:.#app.[locale].[[%2E%2E%2Eslug]]');
+    const catchAll = nodes.get('package:literal:.#app.[locale].[%2E%2E%2Eslug]');
+
+    expect(optionalCatchAll?.data).toMatchObject({
+      label: '[[...slug]]',
+      path: 'app.[locale].[[%2E%2E%2Eslug]]',
+      parentPath: 'app.[locale]',
+    });
+    expect(catchAll?.data).toMatchObject({
+      label: '[...slug]',
+      parentPath: 'app.[locale]',
+    });
+    expect(nodes.get('package:literal:.#app.[locale]')?.data.label).toBe('[locale]');
+    expect(fromFilesystem.edges).toHaveLength(2);
+    expect(fromFilesystem.edges.map(({ data }) => data.weight)).toEqual([1, 1]);
+    expect(
+      fromFilesystem.edges
+        .flatMap(({ data }) => data.evidence)
+        .map(({ sourceFile }) => sourceFile)
+        .sort(),
+    ).toEqual(['app/[locale]/[...slug]/page.ts', 'app/[locale]/[[...slug]]/page.ts']);
   } finally {
     await rm(root, { recursive: true });
   }
@@ -225,6 +273,23 @@ function virtualInspection(): ProjectInspection {
     manifests: [],
     diagnostics: [],
   };
+}
+
+/*** Create route fixtures whose literal dot segments must remain distinguishable from ancestry. */
+function createLiteralSegmentsFixtureAsync(): Promise<string> {
+  return createFixtureAsync({
+    'package.json': JSON.stringify({ name: 'literal-segments' }),
+    'tsconfig.json': JSON.stringify({ compilerOptions: { moduleResolution: 'bundler' } }),
+    'app/[locale]/index.ts': 'export const locale = true;\n',
+    'app/[locale]/[...slug]/page.ts': [
+      "import { optional } from '../[[...slug]]/page';",
+      'export { optional };',
+    ].join('\n'),
+    'app/[locale]/[[...slug]]/page.ts': [
+      "import { catchAll } from '../[...slug]/page';",
+      'export const optional = catchAll;',
+    ].join('\n'),
+  });
 }
 
 /*** Create an isolated filesystem fixture for inspection API tests. */

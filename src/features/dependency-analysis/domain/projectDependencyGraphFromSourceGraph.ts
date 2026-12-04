@@ -40,7 +40,7 @@ export function projectDependencyGraphFromSourceGraph(
   );
   for (const { data } of files) {
     const owner = packageForFile(packages, detectedRoots, data);
-    if (owner !== undefined) addModuleHierarchy(nodes, owner, moduleForFile(data, owner));
+    if (owner !== undefined) addModuleHierarchy(nodes, owner, modulePathForFile(data, owner));
   }
   for (const edge of sourceGraph.graph.edges) {
     if (edge.data.kind !== 'imports') continue;
@@ -49,7 +49,7 @@ export function projectDependencyGraphFromSourceGraph(
     if (source === undefined || target === undefined) continue;
     const owner = packageForFile(packages, detectedRoots, source);
     if (owner === undefined || source.analyzerId === undefined) continue;
-    const sourceId = moduleNodeId(owner, moduleForFile(source, owner));
+    const sourceId = moduleNodeId(owner, modulePathForFile(source, owner));
     const targetId = projectTarget(target, owner, packages, detectedRoots, nodes);
     if (targetId === undefined || targetId === sourceId) continue;
     addProjectedEdge(
@@ -90,27 +90,29 @@ function packageForFile(
     .sort((left, right) => right.relativeRoot.length - left.relativeRoot.length)[0];
 }
 
-/*** Read the established dotted module path from one analyzed source file. */
-function moduleForFile(file: SourceNodeData, owner: DependencyGraphPackage): string {
-  if (file.analyzerId !== 'typescript') return file.packageName ?? '';
+/*** Read one module identity as lossless hierarchy segments from an analyzed source file. */
+function modulePathForFile(file: SourceNodeData, owner: DependencyGraphPackage): readonly string[] {
+  if (file.analyzerId !== 'typescript') return (file.packageName ?? '').split('.').filter(Boolean);
   const relative =
     owner.relativeRoot === '.'
       ? (file.filePath ?? '')
       : (file.filePath ?? '').slice(owner.relativeRoot.length + 1);
-  const directory = relative.split('/').slice(0, -1).join('/');
-  if (directory !== '') return directory.split('/').filter(Boolean).join('.');
-  return relative.replace(/\.[^.]+$/u, '');
+  const parts = relative.split('/').filter(Boolean);
+  const directories = parts.slice(0, -1);
+  if (directories.length > 0) return directories;
+  const stem = relative.replace(/\.[^.]+$/u, '');
+  return stem === '' ? [] : [stem];
 }
 
-/*** Preserve the existing package/module node identity and dotted ancestor structure. */
+/*** Create one module hierarchy from its lossless filesystem or logical package segments. */
 function addModuleHierarchy(
   nodes: Map<string, GraphNode<DependencyGraphNodeData>>,
   owner: DependencyGraphPackage,
-  modulePath: string,
+  modulePath: readonly string[],
 ): void {
-  const parts = modulePath.split('.').filter(Boolean);
-  parts.forEach((_, index) => {
-    const current = parts.slice(0, index + 1).join('.');
+  modulePath.forEach((part, index) => {
+    const current = modulePath.slice(0, index + 1);
+    const path = modulePathIdentity(current);
     const id = moduleNodeId(owner, current);
     if (nodes.has(id)) return;
     nodes.set(id, {
@@ -119,11 +121,11 @@ function addModuleHierarchy(
         kind: 'module',
         classification: 'intrinsic',
         focus: true,
-        label: parts.at(index) ?? current,
+        label: part,
         projectId: owner.projectId,
         ...(owner.name === undefined ? {} : { packageName: owner.name }),
-        path: current,
-        parentPath: index === 0 ? '' : parts.slice(0, index).join('.'),
+        path,
+        parentPath: index === 0 ? '' : modulePathIdentity(modulePath.slice(0, index)),
       },
     });
   });
@@ -163,8 +165,8 @@ function projectTarget(
   if (owner === undefined) return undefined;
   const modulePath =
     target.analyzerId === 'typescript' || target.kind === 'file'
-      ? moduleForFile(target, owner)
-      : (target.packageName ?? '');
+      ? modulePathForFile(target, owner)
+      : (target.packageName ?? '').split('.').filter(Boolean);
   addModuleHierarchy(nodes, owner, modulePath);
   return moduleNodeId(owner, modulePath);
 }
@@ -207,7 +209,18 @@ function addProjectedEdge(
   });
 }
 
-/*** Preserve the legacy projection's readable package/module node ID. */
-function moduleNodeId(owner: DependencyGraphPackage, modulePath: string): string {
-  return modulePath === '' ? owner.nodeId : `${owner.nodeId}#${modulePath}`;
+/*** Encode one module segment without conflating literal dots with hierarchy separators. */
+function encodeModuleSegment(segment: string): string {
+  return segment.replaceAll('%', '%25').replaceAll('.', '%2E');
+}
+
+/*** Derive one stable readable module path from lossless hierarchy segments. */
+function modulePathIdentity(modulePath: readonly string[]): string {
+  return modulePath.map(encodeModuleSegment).join('.');
+}
+
+/*** Preserve readable package/module IDs while distinguishing encoded literal path segments. */
+function moduleNodeId(owner: DependencyGraphPackage, modulePath: readonly string[]): string {
+  const path = modulePathIdentity(modulePath);
+  return path === '' ? owner.nodeId : `${owner.nodeId}#${path}`;
 }
