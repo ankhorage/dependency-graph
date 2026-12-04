@@ -6,6 +6,7 @@ graph TD
   package__ankhorage_dependency_graph --> entrypoint_src_dependencyGraphApi_ts
   module_examples_basic_usage_analyze_ts["examples/basic-usage/analyze.ts"]
   package__ankhorage_dependency_graph -.-> module_examples_basic_usage_analyze_ts
+  module_examples_basic_usage_analyze_ts --> module_dist_dependencyGraph_d_ts
   module_paradox_config_ts["paradox.config.ts"]
   package__ankhorage_dependency_graph -.-> module_paradox_config_ts
   module_src_dependencyGraph_ts["src/dependencyGraph.ts"]
@@ -88,6 +89,9 @@ graph TD
   module_src_features_dependency_analysis_composition_createDependencyGraphFromProjectAnalysisSnapshots_ts --> module_src_features_source_graph_composition_createSourceGraphFromProjectAnalysisSnapshots_ts
   module_src_features_dependency_analysis_composition_createDependencyGraphFromProjectAnalysisSnapshots_ts --> module_src_types_dependencyGraph_ts
   module_src_features_dependency_analysis_composition_createDependencyGraphFromProjectAnalysisSnapshots_ts --> module_src_types_projectAnalysisSnapshot_ts
+  module_src_features_dependency_analysis_composition_projectLiteralModulePaths_test_ts["src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"]
+  package__ankhorage_dependency_graph -.-> module_src_features_dependency_analysis_composition_projectLiteralModulePaths_test_ts
+  module_src_features_dependency_analysis_composition_projectLiteralModulePaths_test_ts --> module_src_dependencyGraph_ts
   module_src_features_dependency_analysis_domain_createFocusPackageNode_ts["src/features/dependency-analysis/domain/createFocusPackageNode.ts"]
   package__ankhorage_dependency_graph -.-> module_src_features_dependency_analysis_domain_createFocusPackageNode_ts
   module_src_features_dependency_analysis_domain_createFocusPackageNode_ts --> module_src_types_dependencyGraph_ts

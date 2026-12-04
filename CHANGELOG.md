@@ -1,5 +1,11 @@
 # @ankhorage/dependency-graph
 
+## 1.5.3
+
+### Patch Changes
+
+- 080f3e6: Preserve literal filesystem path segments when projecting dependency module identities.
+
 ## 1.5.2
 
 ### Patch Changes

@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.5.2",
+      "value": "v1.5.3",
       "color": "cb3837"
     },
     {
@@ -66,19 +66,26 @@
   "readmeCli": null,
   "readmeConfig": null,
   "config": null,
-  "entrypoints": ["src/dependencyGraph.ts", "src/dependencyGraphApi.ts"],
+  "entrypoints": [
+    "src/dependencyGraph.ts",
+    "src/dependencyGraphApi.ts"
+  ],
   "modules": [
     {
       "path": "examples/basic-usage/analyze.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "dist/dependencyGraph.d.ts"
+      ],
       "exports": []
     },
     {
       "path": "paradox.config.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["default"]
+      "exports": [
+        "default"
+      ]
     },
     {
       "path": "src/dependencyGraph.ts",
@@ -175,12 +182,17 @@
       "path": "src/dependencyGraphApi.ts",
       "isEntrypoint": true,
       "dependencies": [],
-      "exports": ["dependencyGraphApi", "DependencyGraphApiInput"]
+      "exports": [
+        "dependencyGraphApi",
+        "DependencyGraphApiInput"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/inbound/api/dependencyGraphApi.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraphApi.ts"],
+      "dependencies": [
+        "src/dependencyGraphApi.ts"
+      ],
       "exports": []
     },
     {
@@ -190,25 +202,35 @@
         "src/features/dependency-analysis/composition/createDependencyGraphAsync.ts",
         "src/types/dependencyGraphApi.ts"
       ],
-      "exports": ["dependencyGraphApi"]
+      "exports": [
+        "dependencyGraphApi"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/cpp/extractCppDependencies.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["CppDependencies", "extractCppDependencies"]
+      "exports": [
+        "CppDependencies",
+        "extractCppDependencies"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/delphi/delphiPackageForFile.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["delphiPackageForFile"]
+      "exports": [
+        "delphiPackageForFile"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/delphi/extractDelphiDependencies.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["DelphiDependencies", "extractDelphiDependencies"]
+      "exports": [
+        "DelphiDependencies",
+        "extractDelphiDependencies"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/java/extractJavaSourceFacts.test.ts",
@@ -221,38 +243,58 @@
     {
       "path": "src/features/dependency-analysis/adapters/outbound/java/extractJavaSourceFacts.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["extractJavaSourceFacts"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "extractJavaSourceFacts"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/kotlin/extractKotlinDependencies.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractKotlinDependencies", "KotlinDependencies"]
+      "exports": [
+        "extractKotlinDependencies",
+        "KotlinDependencies"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/python/extractPythonDependencies.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractPythonDependencies", "PythonDependencies"]
+      "exports": [
+        "extractPythonDependencies",
+        "PythonDependencies"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/python/pythonPackageForFile.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["pythonPackageForFile"]
+      "exports": [
+        "pythonPackageForFile"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/typescript/createTypeScriptImportResolver.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["createTypeScriptImportResolver"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "createTypeScriptImportResolver"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/adapters/outbound/typescript/extractTypeScriptSourceFacts.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["extractTypeScriptSourceFacts"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "extractTypeScriptSourceFacts"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/application/assertDependencyGraphInspections.ts",
@@ -261,18 +303,24 @@
         "src/features/dependency-analysis/application/assertDependencyGraphProjectIds.ts",
         "src/types/dependencyGraph.ts"
       ],
-      "exports": ["assertDependencyGraphInspections"]
+      "exports": [
+        "assertDependencyGraphInspections"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/application/assertDependencyGraphProjectIds.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["assertDependencyGraphProjectIds"]
+      "exports": [
+        "assertDependencyGraphProjectIds"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/application/dependencyClassification.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraph.ts"],
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
       "exports": []
     },
     {
@@ -284,7 +332,9 @@
         "src/types/dependencyGraph.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["projectDependencyGraphFromInspections"]
+      "exports": [
+        "projectDependencyGraphFromInspections"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/application/projectDependencyGraphFromProjectAnalysisSnapshots.ts",
@@ -295,18 +345,24 @@
         "src/types/projectAnalysisSnapshot.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["projectDependencyGraphFromProjectAnalysisSnapshots"]
+      "exports": [
+        "projectDependencyGraphFromProjectAnalysisSnapshots"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/composition/createDependencyGraphAsync.materialization.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraph.ts"],
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
       "exports": []
     },
     {
       "path": "src/features/dependency-analysis/composition/createDependencyGraphAsync.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraph.ts"],
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
       "exports": []
     },
     {
@@ -317,12 +373,16 @@
         "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.ts",
         "src/types/dependencyGraph.ts"
       ],
-      "exports": ["createDependencyGraphAsync"]
+      "exports": [
+        "createDependencyGraphAsync"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraph.ts"],
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
       "exports": []
     },
     {
@@ -334,7 +394,9 @@
         "src/features/source-graph/composition/createSourceGraphFromInspectionsAsync.ts",
         "src/types/dependencyGraph.ts"
       ],
-      "exports": ["createDependencyGraphFromInspectionsAsync"]
+      "exports": [
+        "createDependencyGraphFromInspectionsAsync"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/composition/createDependencyGraphFromProjectAnalysisSnapshots.ts",
@@ -345,43 +407,67 @@
         "src/types/dependencyGraph.ts",
         "src/types/projectAnalysisSnapshot.ts"
       ],
-      "exports": ["createDependencyGraphFromProjectAnalysisSnapshots"]
+      "exports": [
+        "createDependencyGraphFromProjectAnalysisSnapshots"
+      ]
+    },
+    {
+      "path": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/dependency-analysis/domain/createFocusPackageNode.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/dependencyGraph.ts"],
-      "exports": ["createFocusPackageNode"]
+      "dependencies": [
+        "src/types/dependencyGraph.ts"
+      ],
+      "exports": [
+        "createFocusPackageNode"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/extractCppPackageFromInclude.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractCppPackageFromInclude"]
+      "exports": [
+        "extractCppPackageFromInclude"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/extractDelphiPackageFromImport.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractDelphiPackageFromImport"]
+      "exports": [
+        "extractDelphiPackageFromImport"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/extractJavaPackageFromImport.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractJavaPackageFromImport"]
+      "exports": [
+        "extractJavaPackageFromImport"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/extractKotlinPackageFromImport.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractKotlinPackageFromImport"]
+      "exports": [
+        "extractKotlinPackageFromImport"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/extractPythonPackageFromImport.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["extractPythonPackageFromImport"]
+      "exports": [
+        "extractPythonPackageFromImport"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/projectDependencyGraphFromSourceGraph.ts",
@@ -391,13 +477,19 @@
         "src/types/dependencyGraph.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["projectDependencyGraphFromSourceGraph"]
+      "exports": [
+        "projectDependencyGraphFromSourceGraph"
+      ]
     },
     {
       "path": "src/features/dependency-analysis/domain/readDependencyDeclarationsAsync.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/dependencyGraph.ts"],
-      "exports": ["readDependencyDeclarationsAsync"]
+      "dependencies": [
+        "src/types/dependencyGraph.ts"
+      ],
+      "exports": [
+        "readDependencyDeclarationsAsync"
+      ]
     },
     {
       "path": "src/features/source-graph/adapters/outbound/extractOtherLanguageFacts.ts",
@@ -411,12 +503,16 @@
         "src/features/dependency-analysis/adapters/outbound/python/pythonPackageForFile.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["extractOtherLanguageFacts"]
+      "exports": [
+        "extractOtherLanguageFacts"
+      ]
     },
     {
       "path": "src/features/source-graph/application/projectSourceFeatures.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraph.ts"],
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
       "exports": []
     },
     {
@@ -426,7 +522,9 @@
         "src/features/source-graph/domain/sourceSemanticPath.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["projectSourceFeatures"]
+      "exports": [
+        "projectSourceFeatures"
+      ]
     },
     {
       "path": "src/features/source-graph/composition/createProjectAnalysisSnapshotAsync.ts",
@@ -441,7 +539,9 @@
         "src/types/projectAnalysisSnapshot.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["createProjectAnalysisSnapshotAsync"]
+      "exports": [
+        "createProjectAnalysisSnapshotAsync"
+      ]
     },
     {
       "path": "src/features/source-graph/composition/createSourceGraphAsync.ts",
@@ -450,7 +550,9 @@
         "src/features/source-graph/composition/createSourceGraphFromInspectionsAsync.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["createSourceGraphAsync"]
+      "exports": [
+        "createSourceGraphAsync"
+      ]
     },
     {
       "path": "src/features/source-graph/composition/createSourceGraphFromInspectionsAsync.test.ts",
@@ -469,7 +571,9 @@
         "src/features/source-graph/composition/createSourceGraphFromProjectAnalysisSnapshots.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["createSourceGraphFromInspectionsAsync"]
+      "exports": [
+        "createSourceGraphFromInspectionsAsync"
+      ]
     },
     {
       "path": "src/features/source-graph/composition/createSourceGraphFromProjectAnalysisSnapshots.ts",
@@ -482,31 +586,47 @@
         "src/types/projectAnalysisSnapshot.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["createSourceGraphFromProjectAnalysisSnapshots"]
+      "exports": [
+        "createSourceGraphFromProjectAnalysisSnapshots"
+      ]
     },
     {
       "path": "src/features/source-graph/composition/projectAnalysisSnapshot.test.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/dependencyGraph.ts"],
+      "dependencies": [
+        "src/dependencyGraph.ts"
+      ],
       "exports": []
     },
     {
       "path": "src/features/source-graph/domain/createSourceFeatureProjectionIndex.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["createSourceFeatureProjectionIndex"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "createSourceFeatureProjectionIndex"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/createSourceGraph.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["createSourceGraph"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "createSourceGraph"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/createSourceGraphIndex.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["createSourceGraphIndex"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "createSourceGraphIndex"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/createSourceRelationDraft.ts",
@@ -517,12 +637,16 @@
         "src/features/source-graph/domain/sourceSemanticPath.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["createSourceRelationDraft"]
+      "exports": [
+        "createSourceRelationDraft"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/createSourceRollupIndex.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
       "exports": [
         "createSourceRollupIndex",
         "findRolledUpDependency",
@@ -537,7 +661,10 @@
         "src/types/projectAnalysisSnapshot.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["createSourceStructureDraft", "fileKey"]
+      "exports": [
+        "createSourceStructureDraft",
+        "fileKey"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/deserializeProjectAnalysisSnapshot.ts",
@@ -546,7 +673,9 @@
         "src/features/source-graph/domain/projectAnalysisSnapshot.ts",
         "src/types/projectAnalysisSnapshot.ts"
       ],
-      "exports": ["deserializeProjectAnalysisSnapshot"]
+      "exports": [
+        "deserializeProjectAnalysisSnapshot"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/projectAnalysisSnapshot.ts",
@@ -555,18 +684,28 @@
         "src/features/source-graph/domain/sourceAnalyzerCapabilities.ts",
         "src/types/projectAnalysisSnapshot.ts"
       ],
-      "exports": ["assertProjectAnalysisSnapshot"]
+      "exports": [
+        "assertProjectAnalysisSnapshot"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/querySourceFeatureProjection.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["findSourceFeature", "listSourceFeatureMembers", "listSourceFeatures"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "findSourceFeature",
+        "listSourceFeatureMembers",
+        "listSourceFeatures"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/querySourceGraph.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
       "exports": [
         "findSourceFile",
         "findSourceNode",
@@ -590,13 +729,20 @@
         "src/types/dependencyGraph.ts",
         "src/types/sourceGraph.ts"
       ],
-      "exports": ["ResolvedImport", "resolveImport"]
+      "exports": [
+        "ResolvedImport",
+        "resolveImport"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/rollupSourceRelations.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["rollupSourceRelations"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "rollupSourceRelations"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/serializeProjectAnalysisSnapshot.ts",
@@ -605,31 +751,49 @@
         "src/features/source-graph/domain/projectAnalysisSnapshot.ts",
         "src/types/projectAnalysisSnapshot.ts"
       ],
-      "exports": ["serializeProjectAnalysisSnapshot"]
+      "exports": [
+        "serializeProjectAnalysisSnapshot"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/serializeSourceGraph.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["deserializeSourceGraph", "serializeSourceGraph"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "deserializeSourceGraph",
+        "serializeSourceGraph"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/sourceAnalyzerCapabilities.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["isSourceAnalyzerId", "sourceAnalyzerCapabilities"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "isSourceAnalyzerId",
+        "sourceAnalyzerCapabilities"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/sourceSemanticPath.ts",
       "isEntrypoint": false,
       "dependencies": [],
-      "exports": ["sourceSemanticPath"]
+      "exports": [
+        "sourceSemanticPath"
+      ]
     },
     {
       "path": "src/features/source-graph/domain/summarizeSourceNode.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
-      "exports": ["summarizeSourceNode"]
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
+      "exports": [
+        "summarizeSourceNode"
+      ]
     },
     {
       "path": "src/types/dependencyGraph.ts",
@@ -656,13 +820,19 @@
     {
       "path": "src/types/dependencyGraphApi.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/dependencyGraph.ts"],
-      "exports": ["DependencyGraphApiInput"]
+      "dependencies": [
+        "src/types/dependencyGraph.ts"
+      ],
+      "exports": [
+        "DependencyGraphApiInput"
+      ]
     },
     {
       "path": "src/types/projectAnalysisSnapshot.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/sourceGraph.ts"],
+      "dependencies": [
+        "src/types/sourceGraph.ts"
+      ],
       "exports": [
         "CreateProjectAnalysisSnapshotInput",
         "ProjectAnalysisAnalyzer",
@@ -675,7 +845,9 @@
     {
       "path": "src/types/sourceGraph.ts",
       "isEntrypoint": false,
-      "dependencies": ["src/types/dependencyGraph.ts"],
+      "dependencies": [
+        "src/types/dependencyGraph.ts"
+      ],
       "exports": [
         "CreateSourceGraphFromInspectionsInput",
         "CreateSourceGraphInput",
@@ -726,8 +898,13 @@
         "line": 11,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["CreateDependencyGraphInput", "DependencyGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "CreateDependencyGraphInput",
+        "DependencyGraph"
+      ],
       "signatures": [
         {
           "label": "(input: CreateDependencyGraphInput) => Promise<DependencyGraph>",
@@ -758,8 +935,13 @@
         "line": 10,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["CreateDependencyGraphFromInspectionsInput", "DependencyGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "CreateDependencyGraphFromInspectionsInput",
+        "DependencyGraph"
+      ],
       "signatures": [
         {
           "label": "(input: CreateDependencyGraphFromInspectionsInput) => Promise<DependencyGraph>",
@@ -790,8 +972,12 @@
         "line": 72,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyGraphInspectionProjectInput"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyGraphInspectionProjectInput"
+      ],
       "signatures": [],
       "members": [
         {
@@ -823,8 +1009,13 @@
         "line": 7,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyGraph", "ProjectAnalysisSnapshot"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyGraph",
+        "ProjectAnalysisSnapshot"
+      ],
       "signatures": [
         {
           "label": "(snapshots: readonly ProjectAnalysisSnapshot[]) => DependencyGraph",
@@ -855,8 +1046,12 @@
         "line": 65,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyGraphProjectInput"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyGraphProjectInput"
+      ],
       "signatures": [],
       "members": [
         {
@@ -888,8 +1083,13 @@
         "line": 20,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["CreateProjectAnalysisSnapshotInput", "ProjectAnalysisSnapshot"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "CreateProjectAnalysisSnapshotInput",
+        "ProjectAnalysisSnapshot"
+      ],
       "signatures": [
         {
           "label": "(input: CreateProjectAnalysisSnapshotInput & { readonly signal?: AbortSignal; }) => Promise<ProjectAnalysisSnapshot>",
@@ -920,7 +1120,9 @@
         "line": 44,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -938,8 +1140,13 @@
         "line": 7,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeatureProjection", "SourceFeatureProjectionIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeatureProjection",
+        "SourceFeatureProjectionIndex"
+      ],
       "signatures": [
         {
           "label": "(projection: SourceFeatureProjection) => SourceFeatureProjectionIndex",
@@ -970,8 +1177,13 @@
         "line": 12,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraph", "SourceGraphDraft"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraph",
+        "SourceGraphDraft"
+      ],
       "signatures": [
         {
           "label": "(draft: SourceGraphDraft) => SourceGraph",
@@ -1002,8 +1214,13 @@
         "line": 7,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["CreateSourceGraphInput", "SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "CreateSourceGraphInput",
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(input: CreateSourceGraphInput) => Promise<SourceGraph>",
@@ -1034,8 +1251,13 @@
         "line": 9,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["CreateSourceGraphFromInspectionsInput", "SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "CreateSourceGraphFromInspectionsInput",
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(input: CreateSourceGraphFromInspectionsInput) => Promise<SourceGraph>",
@@ -1066,8 +1288,12 @@
         "line": 148,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceInspectionProjectInput"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceInspectionProjectInput"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1099,8 +1325,13 @@
         "line": 9,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["ProjectAnalysisSnapshot", "SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "ProjectAnalysisSnapshot",
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(snapshots: readonly ProjectAnalysisSnapshot[]) => SourceGraph",
@@ -1131,8 +1362,13 @@
         "line": 11,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraph", "SourceGraphIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraph",
+        "SourceGraphIndex"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph) => SourceGraphIndex",
@@ -1163,7 +1399,9 @@
         "line": 153,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -1196,8 +1434,13 @@
         "line": 4,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceRollupEdge", "SourceRollupIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceRollupEdge",
+        "SourceRollupIndex"
+      ],
       "signatures": [
         {
           "label": "(rollups: readonly SourceRollupEdge[]) => SourceRollupIndex",
@@ -1228,8 +1471,12 @@
         "line": 10,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyDeclarationKind"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyDeclarationKind"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1261,7 +1508,9 @@
         "line": 7,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -1279,7 +1528,9 @@
         "line": 40,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -1297,7 +1548,9 @@
         "line": 7,
         "column": 14
       },
-      "exportPaths": ["src/dependencyGraphApi.ts"],
+      "exportPaths": [
+        "src/dependencyGraphApi.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -1315,8 +1568,12 @@
         "line": 6,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraphApi.ts"],
-      "relatedSymbols": ["DependencyGraphProjectInput"],
+      "exportPaths": [
+        "src/dependencyGraphApi.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyGraphProjectInput"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1341,8 +1598,12 @@
         "line": 33,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyImportEvidence"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyImportEvidence"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1388,7 +1649,9 @@
         "line": 52,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -1421,8 +1684,13 @@
         "line": 22,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyNodeClassification", "DependencyNodeKind"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyNodeClassification",
+        "DependencyNodeKind"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1496,7 +1764,9 @@
         "line": 57,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -1550,7 +1820,9 @@
         "line": 42,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -1583,8 +1855,13 @@
         "line": 15,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyDeclaration", "DependencyReferenceClassification"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyDeclaration",
+        "DependencyReferenceClassification"
+      ],
       "signatures": [],
       "members": [
         {
@@ -1630,7 +1907,9 @@
         "line": 4,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -1648,7 +1927,9 @@
         "line": 6,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -1666,7 +1947,9 @@
         "line": 5,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -1684,8 +1967,12 @@
         "line": 5,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["ProjectAnalysisSnapshot"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "ProjectAnalysisSnapshot"
+      ],
       "signatures": [
         {
           "label": "(serialized: string) => ProjectAnalysisSnapshot",
@@ -1716,8 +2003,12 @@
         "line": 28,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(serialized: string) => SourceGraph",
@@ -1748,8 +2039,13 @@
         "line": 17,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceRollupEdge", "SourceRollupIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceRollupEdge",
+        "SourceRollupIndex"
+      ],
       "signatures": [
         {
           "label": "(index: SourceRollupIndex, sourceSemanticPath: string, targetSemanticPath: string) => SourceRollupEdge | undefined",
@@ -1792,8 +2088,13 @@
         "line": 8,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeature", "SourceFeatureProjectionIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeature",
+        "SourceFeatureProjectionIndex"
+      ],
       "signatures": [
         {
           "label": "(index: SourceFeatureProjectionIndex, id: string) => SourceFeature | undefined",
@@ -1830,8 +2131,13 @@
         "line": 19,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraphIndex", "SourceNodeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraphIndex",
+        "SourceNodeData"
+      ],
       "signatures": [
         {
           "label": "(index: SourceGraphIndex, projectId: string, path: string) => GraphNode<SourceNodeData, number> | undefined",
@@ -1874,8 +2180,13 @@
         "line": 11,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraphIndex", "SourceNodeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraphIndex",
+        "SourceNodeData"
+      ],
       "signatures": [
         {
           "label": "(index: SourceGraphIndex, semanticPath: string) => GraphNode<SourceNodeData, number> | undefined",
@@ -1912,8 +2223,13 @@
         "line": 60,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraphIndex", "SourceRelationView"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraphIndex",
+        "SourceRelationView"
+      ],
       "signatures": [
         {
           "label": "(index: SourceGraphIndex, sourceSemanticPath: string, targetSemanticPath: string) => readonly SourceRelationView[]",
@@ -1956,8 +2272,13 @@
         "line": 28,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraphIndex", "SourceNodeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraphIndex",
+        "SourceNodeData"
+      ],
       "signatures": [
         {
           "label": "(index: SourceGraphIndex, projectId: string, path: string, name: string) => readonly GraphNode<SourceNodeData, number>[]",
@@ -2006,8 +2327,13 @@
         "line": 49,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraphIndex", "SourceRelationView"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraphIndex",
+        "SourceRelationView"
+      ],
       "signatures": [
         {
           "label": "(index: SourceGraphIndex, semanticPath: string) => readonly SourceRelationView[]",
@@ -2044,7 +2370,9 @@
         "line": 24,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [
         "SourceFeatureMember",
         "SourceFeaturePage",
@@ -2092,8 +2420,14 @@
         "line": 16,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeature", "SourceFeaturePage", "SourceFeatureProjectionIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeature",
+        "SourceFeaturePage",
+        "SourceFeatureProjectionIndex"
+      ],
       "signatures": [
         {
           "label": "(index: SourceFeatureProjectionIndex, input: { readonly cursor?: string; readonly limit: number; }) => SourceFeaturePage<SourceFeature>",
@@ -2130,8 +2464,13 @@
         "line": 26,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceRollupEdge", "SourceRollupIndex"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceRollupEdge",
+        "SourceRollupIndex"
+      ],
       "signatures": [
         {
           "label": "(index: SourceRollupIndex, sourceSemanticPath: string) => readonly SourceRollupEdge[]",
@@ -2168,8 +2507,13 @@
         "line": 38,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraphIndex", "SourceRelationView"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraphIndex",
+        "SourceRelationView"
+      ],
       "signatures": [
         {
           "label": "(index: SourceGraphIndex, semanticPath: string) => readonly SourceRelationView[]",
@@ -2206,8 +2550,12 @@
         "line": 30,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceCapability"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceCapability"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2239,7 +2587,9 @@
         "line": 18,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -2272,7 +2622,9 @@
         "line": 6,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [
         "ProjectAnalysisAnalyzer",
         "ProjectAnalysisPackage",
@@ -2352,8 +2704,13 @@
         "line": 36,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyDeclaration", "SourceFileFacts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyDeclaration",
+        "SourceFileFacts"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2399,7 +2756,9 @@
         "line": 24,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -2432,8 +2791,14 @@
         "line": 13,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyGraph", "DependencyGraphInspectionProjectInput", "SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyGraph",
+        "DependencyGraphInspectionProjectInput",
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph, projects: readonly DependencyGraphInspectionProjectInput[]) => DependencyGraph",
@@ -2470,8 +2835,14 @@
         "line": 7,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyGraph", "ProjectAnalysisSnapshot", "SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyGraph",
+        "ProjectAnalysisSnapshot",
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph, snapshots: readonly ProjectAnalysisSnapshot[]) => DependencyGraph",
@@ -2508,8 +2879,13 @@
         "line": 12,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeatureProjection", "SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeatureProjection",
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph) => SourceFeatureProjection",
@@ -2540,8 +2916,14 @@
         "line": 8,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraph", "SourceGraphIndex", "SourceRollupEdge"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraph",
+        "SourceGraphIndex",
+        "SourceRollupEdge"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph, index: SourceGraphIndex, aggregateKind: \"project\" | \"package\" | \"directory\" | \"file\", relationKind?: \"imports\" | \"exports\" | \"extends\" | \"implements\") => readonly SourceRollupEdge[]",
@@ -2590,8 +2972,12 @@
         "line": 5,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["ProjectAnalysisSnapshot"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "ProjectAnalysisSnapshot"
+      ],
       "signatures": [
         {
           "label": "(snapshot: ProjectAnalysisSnapshot) => string",
@@ -2622,8 +3008,12 @@
         "line": 12,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraph"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraph"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph) => string",
@@ -2654,8 +3044,13 @@
         "line": 135,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyDeclaration", "SourceFileFacts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyDeclaration",
+        "SourceFileFacts"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2708,7 +3103,9 @@
         "line": 54,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -2726,8 +3123,12 @@
         "line": 67,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceCapability"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceCapability"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2766,8 +3167,14 @@
         "line": 21,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceDocumentation", "SourceLocation", "SourceVisibility"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceDocumentation",
+        "SourceLocation",
+        "SourceVisibility"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2869,7 +3276,9 @@
         "line": 10,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -2902,8 +3311,13 @@
         "line": 106,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceRelationEvidence", "SourceRelationKind"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceRelationEvidence",
+        "SourceRelationKind"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2935,8 +3349,12 @@
         "line": 122,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceEdgeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceEdgeData"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2975,8 +3393,12 @@
         "line": 210,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeatureMember"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeatureMember"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3022,7 +3444,9 @@
         "line": 226,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -3062,8 +3486,12 @@
         "line": 233,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceLocation"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceLocation"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3123,8 +3551,12 @@
         "line": 218,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceLocation"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceLocation"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3170,7 +3602,9 @@
         "line": 259,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -3203,8 +3637,14 @@
         "line": 243,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeature", "SourceFeatureCapability", "SourceFeatureDiagnostic"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeature",
+        "SourceFeatureCapability",
+        "SourceFeatureDiagnostic"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3250,8 +3690,13 @@
         "line": 251,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceFeature", "SourceFeatureProjection"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceFeature",
+        "SourceFeatureProjection"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3297,8 +3742,13 @@
         "line": 47,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceDeclarationFact", "SourceImportFact"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceDeclarationFact",
+        "SourceImportFact"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3337,8 +3787,14 @@
         "line": 112,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceCapabilityReport", "SourceEdgeData", "SourceNodeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceCapabilityReport",
+        "SourceEdgeData",
+        "SourceNodeData"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3377,8 +3833,14 @@
         "line": 128,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceCapabilityReport", "SourceEdgeDraft", "SourceNodeDraft"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceCapabilityReport",
+        "SourceEdgeDraft",
+        "SourceNodeDraft"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3417,8 +3879,13 @@
         "line": 159,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceEdgeData", "SourceNodeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceEdgeData",
+        "SourceNodeData"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3485,8 +3952,12 @@
         "line": 37,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceLocation"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceLocation"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3546,7 +4017,9 @@
         "line": 143,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -3579,7 +4052,9 @@
         "line": 2,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -3626,7 +4101,9 @@
         "line": 78,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [
         "SourceDocumentation",
         "SourceLocation",
@@ -3755,8 +4232,12 @@
         "line": 118,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceNodeData"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceNodeData"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3781,7 +4262,9 @@
         "line": 73,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -3799,8 +4282,12 @@
         "line": 200,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceNodeKind"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceNodeKind"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3860,8 +4347,13 @@
         "line": 97,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["DependencyDeclaration", "SourceLocation"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "DependencyDeclaration",
+        "SourceLocation"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3921,7 +4413,9 @@
         "line": 74,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -3939,8 +4433,14 @@
         "line": 176,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceNodeData", "SourceRelationEvidence", "SourceRelationKind"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceNodeData",
+        "SourceRelationEvidence",
+        "SourceRelationKind"
+      ],
       "signatures": [],
       "members": [
         {
@@ -3993,7 +4493,9 @@
         "line": 185,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [
@@ -4054,8 +4556,12 @@
         "line": 195,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceRollupEdge"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceRollupEdge"
+      ],
       "signatures": [],
       "members": [
         {
@@ -4087,7 +4593,9 @@
         "line": 18,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
@@ -4105,8 +4613,14 @@
         "line": 9,
         "column": 1
       },
-      "exportPaths": ["src/dependencyGraph.ts"],
-      "relatedSymbols": ["SourceGraph", "SourceGraphIndex", "SourceNodeSummary"],
+      "exportPaths": [
+        "src/dependencyGraph.ts"
+      ],
+      "relatedSymbols": [
+        "SourceGraph",
+        "SourceGraphIndex",
+        "SourceNodeSummary"
+      ],
       "signatures": [
         {
           "label": "(sourceGraph: SourceGraph, index: SourceGraphIndex, semanticPath: string) => SourceNodeSummary | undefined",
@@ -4649,7 +5163,7 @@
       "description": "Compare path-based and pre-inspected analysis through the public package API.",
       "sourceLocation": {
         "filePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
-        "line": 324,
+        "line": 240,
         "column": 1
       }
     },
@@ -4658,7 +5172,16 @@
       "description": "Build a complete inspection whose root deliberately does not exist on disk.",
       "sourceLocation": {
         "filePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
-        "line": 341,
+        "line": 257,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLiteralSegmentsFixtureAsync",
+      "description": "Create route fixtures whose literal dot segments must remain distinguishable from ancestry.",
+      "sourceLocation": {
+        "filePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
+        "line": 279,
         "column": 1
       }
     },
@@ -4667,7 +5190,7 @@
       "description": "Create an isolated filesystem fixture for inspection API tests.",
       "sourceLocation": {
         "filePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
-        "line": 363,
+        "line": 296,
         "column": 1
       }
     },
@@ -4686,6 +5209,15 @@
       "sourceLocation": {
         "filePath": "src/features/dependency-analysis/composition/createDependencyGraphFromProjectAnalysisSnapshots.ts",
         "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLiteralSourceGraph",
+      "description": "Construct portable source facts for literal segment projection coverage.",
+      "sourceLocation": {
+        "filePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+        "line": 52,
         "column": 1
       }
     },
@@ -6459,6 +6991,11 @@
         "sourcePath": "src/dependencyGraphApi.ts"
       },
       {
+        "fromPath": "examples/basic-usage/analyze.ts",
+        "toPath": "dist/dependencyGraph.d.ts",
+        "sourcePath": "examples/basic-usage/analyze.ts"
+      },
+      {
         "fromPath": "src/types/dependencyGraphApi.ts",
         "toPath": "src/types/dependencyGraph.ts",
         "sourcePath": "src/types/dependencyGraphApi.ts"
@@ -6597,6 +7134,11 @@
         "fromPath": "src/features/dependency-analysis/composition/createDependencyGraphFromProjectAnalysisSnapshots.ts",
         "toPath": "src/features/dependency-analysis/application/projectDependencyGraphFromProjectAnalysisSnapshots.ts",
         "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromProjectAnalysisSnapshots.ts"
+      },
+      {
+        "fromPath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+        "toPath": "src/dependencyGraph.ts",
+        "sourcePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"
       },
       {
         "fromPath": "src/features/dependency-analysis/domain/createFocusPackageNode.ts",
@@ -7252,6 +7794,12 @@
       },
       {
         "fromSymbol": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
+        "toSymbol": "createLiteralSegmentsFixtureAsync",
+        "callExpression": "createLiteralSegmentsFixtureAsync",
+        "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
         "toSymbol": "inspectProjectAsync",
         "callExpression": "inspectProjectAsync",
         "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
@@ -7284,18 +7832,6 @@
         "fromSymbol": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
         "toSymbol": "createDependencyGraphFromProjectAnalysisSnapshots",
         "callExpression": "createDependencyGraphFromProjectAnalysisSnapshots",
-        "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
-      },
-      {
-        "fromSymbol": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
-        "toSymbol": "createSourceGraph",
-        "callExpression": "createSourceGraph",
-        "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
-      },
-      {
-        "fromSymbol": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts",
-        "toSymbol": "projectDependencyGraphFromInspections",
-        "callExpression": "projectDependencyGraphFromInspections",
         "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
       },
       {
@@ -7347,6 +7883,12 @@
         "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
       },
       {
+        "fromSymbol": "createLiteralSegmentsFixtureAsync",
+        "toSymbol": "createFixtureAsync",
+        "callExpression": "createFixtureAsync",
+        "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromInspectionsAsync.test.ts"
+      },
+      {
         "fromSymbol": "createFixtureAsync",
         "toSymbol": "mkdtemp",
         "callExpression": "mkdtemp",
@@ -7393,6 +7935,36 @@
         "toSymbol": "createSourceGraphFromProjectAnalysisSnapshots",
         "callExpression": "createSourceGraphFromProjectAnalysisSnapshots",
         "sourcePath": "src/features/dependency-analysis/composition/createDependencyGraphFromProjectAnalysisSnapshots.ts"
+      },
+      {
+        "fromSymbol": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+        "toSymbol": "projectDependencyGraphFromInspections",
+        "callExpression": "projectDependencyGraphFromInspections",
+        "sourcePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+        "toSymbol": "createLiteralSourceGraph",
+        "callExpression": "createLiteralSourceGraph",
+        "sourcePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"
+      },
+      {
+        "fromSymbol": "createLiteralSourceGraph",
+        "toSymbol": "createSourceGraph",
+        "callExpression": "createSourceGraph",
+        "sourcePath": "src/features/dependency-analysis/composition/projectLiteralModulePaths.test.ts"
       },
       {
         "fromSymbol": "src/features/dependency-analysis/domain/projectDependencyGraphFromSourceGraph.ts",
